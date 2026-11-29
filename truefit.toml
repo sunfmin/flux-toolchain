@@ -1,0 +1,36 @@
+[promises]
+sources = ["CLAUDE.md", "docs/adr/*.md"]
+
+[[promise]]
+name = "newest-inputs"
+says = "Every build takes the newest inputs: Flux's `main`, liquid-fixpoint's `nightly` release and z3's latest release."
+source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:14"
+
+[[promise]]
+name = "one-version-a-day"
+says = "When they change, one version is published, named by the UTC date `YYYY.MM.DD`, at most one a day."
+source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:14"
+
+[[promise]]
+name = "tap-key-writes-only-the-tap"
+says = "The push uses the deploy key `TAP_DEPLOY_KEY`, which can write only sunfmin/homebrew-tap."
+source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:17"
+kept = "a deploy key's scope is set in GitHub's settings of sunfmin/homebrew-tap; nothing in this repo can see it"
+kept_forever = true
+
+[[promise]]
+name = "wrappers-add-the-nightly"
+says = "The `cargo-flux` and `flux` wrappers install that nightly through rustup on first run, so every machine needs rustup."
+source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:28"
+check = ["test"]
+why = "scripts/smoke.sh runs `cargo flux` through the wrappers on daily.yml's fresh macOS runner, which lacks Flux's nightly"
+
+[[promise]]
+name = "concurrent-cargo-flux-finishes"
+says = "Without it they serialise on the build-dir lock and finish."
+source = "docs/adr/0002-cargo-flux-runs-huacnlee-cargo.md:15"
+
+[[promise]]
+name = "only-cargo-flux-runs-huacnlee-cargo"
+says = "Only `cargo flux` runs it."
+source = "docs/adr/0002-cargo-flux-runs-huacnlee-cargo.md:18"
