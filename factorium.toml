@@ -1,0 +1,4 @@
+# How factorium gates this repo (factorium SPEC.md §5).
+[gate]
+fast = "./gate.sh"
+fast_limit = 120
