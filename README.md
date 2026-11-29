@@ -20,7 +20,8 @@ brew install sunfmin/tap/flux-toolchain
   runs `cargo flux` on a tiny crate that must pass and a broken one that must
   fail (`scripts/smoke.sh`), and publishes a release named by the UTC date,
   `YYYY.MM.DD`, holding the tarball, `inputs.json` and the formula
-  (`scripts/formula.sh`). `latest.json` records the newest version.
+  (`scripts/formula.sh`). The newest version is the release GitHub marks
+  latest; nothing in this repo restates it.
 - **The tap.** The same run pushes the formula to sunfmin/homebrew-tap's
   `Formula/flux-toolchain.rb`, with `TAP_DEPLOY_KEY`: a deploy key that can
   write that one repo.

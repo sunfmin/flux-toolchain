@@ -83,6 +83,9 @@ jobs:
           notes=$(jq -r '"Flux \(.nightly) (\(.flux))\nRust \(.rust)\nhuacnlee/cargo \(.cargo)"' inputs.json)
           gh release create "$VERSION" --title "$VERSION" --notes "$notes" --latest \
             "dist/flux-toolchain-$VERSION-macos-arm64.tar.gz" dist/inputs.json dist/flux-toolchain.rb
+      # The run writes no branch of this repo: factorium owns main. Its
+      # schedule is kept on by scripts/keep-schedule.sh, run by factorium.toml's
+      # [idle] tasks.
       # TAP_DEPLOY_KEY is a deploy key of sunfmin/homebrew-tap with write
       # access, and nothing else.
       - name: Push the formula to the tap
@@ -106,17 +109,3 @@ jobs:
             git push origin HEAD:main && break
           done
           rm -f "$key"
-      # A commit a version keeps the schedule alive: GitHub turns off the
-      # schedule of a public repo after 60 days with no commit.
-      - name: Record the version
-        run: |
-          jq --arg version "$VERSION" '. + {version: $version}' inputs.json > latest.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add latest.json
-          if git diff --cached --quiet; then echo "latest.json already says $VERSION"; exit 0; fi
-          git commit -m "$VERSION"
-          for attempt in 1 2 3; do
-            git pull --rebase --quiet origin main
-            git push origin HEAD:main && break
-          done

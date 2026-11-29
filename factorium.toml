@@ -8,6 +8,6 @@ regenerated = [".docfit/baseline.json"]
 slimfit = "no suite slimfit can measure: the code is POSIX shell and one C file, for which it has no preset, and smoke/ is a Flux fixture crate with no tests whose Cargo.toml is a template scripts/smoke.sh fills in"
 
 [idle]
-tasks = "truefit --version && docfit --version && truefit next --all && docfit next --all"
+tasks = "truefit --version && docfit --version && truefit next --all && docfit next --all && scripts/keep-schedule.sh"
 every = 86400
 limit = 600
