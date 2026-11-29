@@ -1,8 +1,9 @@
 #!/bin/sh
 # What may land: every script parses and passes shellcheck, the driver shim
 # compiles, inputs.sh takes the newest inputs, truefit's stand-ins keep their
-# contract and docfit's documents keep their homes. The full build (scripts/build.sh) downloads Flux's release
-# and runs in .github/workflows/daily.yml, not here.
+# contract and docfit's documents keep their homes. The full build
+# (scripts/build.sh) downloads Flux's release and runs in
+# .github/workflows/daily.yml, not here.
 set -eu
 cd "$(dirname "$0")"
 command -v shellcheck >/dev/null || {
