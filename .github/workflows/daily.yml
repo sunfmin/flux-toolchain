@@ -80,7 +80,7 @@ jobs:
       - name: Publish
         run: |
           cp inputs.json dist/inputs.json
-          notes=$(jq -r '"Flux \(.flux)\nRust \(.rust)\nliquid-fixpoint \(.fixpoint)\n\(.z3)"' inputs.json)
+          notes=$(jq -r '"Flux \(.nightly) (\(.flux))\nRust \(.rust)\nhuacnlee/cargo \(.cargo)"' inputs.json)
           gh release create "$VERSION" --title "$VERSION" --notes "$notes" --latest \
             "dist/flux-toolchain-$VERSION-macos-arm64.tar.gz" dist/inputs.json dist/flux-toolchain.rb
       # TAP_DEPLOY_KEY is a deploy key of sunfmin/homebrew-tap with write

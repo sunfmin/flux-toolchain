@@ -1,8 +1,8 @@
 #!/bin/sh
 # Installed as bin/cargo-flux and bin/flux. It runs the real binary of the
-# same name in libexec, with fixpoint, z3 and huacnlee/cargo (as `cargo`) on
-# the PATH and the sysroot shipped beside them, and first adds the Rust
-# nightly Flux was built with when rustup lacks it. The build fills in the
+# same name in the shipped sysroot, with FLUX_SYSROOT naming it (Flux finds
+# fixpoint and z3 in its bin) and huacnlee/cargo (as `cargo`) on the PATH,
+# and first adds the Rust nightly Flux was built with when rustup lacks it. The build fills in the
 # toolchain; the formula fills in libexec, where Homebrew put it.
 libexec="@@LIBEXEC@@"
 toolchain="@@TOOLCHAIN@@"
@@ -32,4 +32,4 @@ case "${1:-} ${2:-}" in
     fi
     ;;
 esac
-exec "$libexec/bin/$(basename "$0")" "$@"
+exec "$libexec/sysroot/bin/$(basename "$0")" "$@"
