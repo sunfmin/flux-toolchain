@@ -34,7 +34,7 @@ stage="$work/flux-toolchain"
 mkdir -p "$stage/bin" "$stage/libexec/bin"
 
 echo "build: Flux $nightly ($flux) on Rust $rust" >&2
-flux_tar=flux-aarch64-apple-darwin.tar.gz
+flux_tar="flux-aarch64-apple-darwin.tar.gz"
 gh release download "$nightly" -R flux-rs/flux --dir "$work" \
     --pattern manifest.json --pattern "$flux_tar"
 # A release's assets can be replaced: what was downloaded must be what the
