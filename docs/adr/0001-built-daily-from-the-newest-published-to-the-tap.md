@@ -1,29 +1,24 @@
-# The Flux toolchain is built daily from the newest inputs and published to sunfmin/tap
+# The Flux toolchain is repackaged daily from the newest releases and published to sunfmin/tap
 
-Status: accepted (2026-11-12)
+Status: accepted (2026-11-12); Flux taken from its nightly release since 2026-11-29
 
 ## Context
 
-Projects that check Rust with [Flux](https://github.com/flux-rs/flux) need `cargo-flux`, `flux`, the Flux sysroot, liquid-fixpoint's `fixpoint` and `z3`. Building them from source on each machine meant a GHC download and a full liquid-fixpoint build through stack, plus a cargo-flux build. Each new machine paid this once, and each pin change paid it again. On Studio64 on 2026-11-12, the three tools took 732 seconds to install.
+Projects that check Rust with [Flux](https://github.com/flux-rs/flux) need `cargo-flux`, `flux`, the Flux sysroot, liquid-fixpoint's `fixpoint` and `z3`. Building them on each machine took 732 seconds on Studio64 on 2026-11-12. Felix, 2026-11-12 ([sunfmin/control#771](https://github.com/sunfmin/control/issues/771)): 「每次 liquid fix point 都要自己编译是不对的」, 「这个不要盯了，每次都用最新的。出问题的话再改」, 「每天把这个工具链所需要的所有的东西都编译成 homebrew 我的 tap 下发布……每天如果有变化的话，就一个版本」.
 
-Felix, 2026-11-12 (quoted in [sunfmin/control#771](https://github.com/sunfmin/control/issues/771)): 「每次 liquid fix point 都要自己编译是不对的」, 「这个不要盯了，每次都用最新的。出问题的话再改」, 「每天把这个工具链所需要的所有的东西都编译成 homebrew 我的 tap 下发布，我以后所有的项目都在这 tap 下安装。安装最新版。每天如果有变化的话，就一个版本」.
+Until 2026-11-25 Flux published no binaries, so this repo built it from `main`. That day Flux made its sysroot self-contained (flux-rs/flux cd4f595) and began publishing a nightly release, `nightly-YYYY-MM-DD`: `flux-<target>.tar.gz` holds the sysroot (`bin/` with `cargo-flux`, `flux`, `flux-driver`, `fixpoint`, `z3`; `lib/`; sysroot.toml) and manifest.json names its commit, Rust nightly and sha256. The from-source build broke on the new layout and the daily failed 11-26 to 11-28.
 
 ## Decision
 
-- This public repo builds the toolchain (`cargo-flux`, `flux`, the Flux sysroot, `fixpoint`, `z3`) daily in GitHub Actions and publishes it as the Homebrew formula `sunfmin/tap/flux-toolchain`. Actions cost nothing on a public repo.
-- Every build takes the newest inputs: Flux's `main`, liquid-fixpoint's `nightly` release and z3's latest release. Nothing is pinned. When the inputs equal the last version's, nothing is published. When they change, one version is published, named by the UTC date `YYYY.MM.DD`, at most one a day.
-- Flux has no release artifacts, so it is built from source here. `fixpoint` and `z3` are upstream's own binaries, repackaged. Before each version is published, `cargo flux` runs on a tiny crate: the correct one must pass and the broken one must be rejected.
-- Projects that need Flux install it with `brew install sunfmin/tap/flux-toolchain` and upgrade with `brew upgrade`. No project pins tool versions or builds the tools itself. If something breaks, fix it then.
-- After publishing a release, CI pushes the formula straight into the tap's `Formula/` (Felix: 「CI 跑完直接推到我的 tap 里。不要去拉」). The push uses the deploy key `TAP_DEPLOY_KEY`, which can write only sunfmin/homebrew-tap.
-- No afkconvoy fleet works this repo, and it has no afkconvoy config: it is one workflow and a few scripts.
-
-## Considered options
-
-- **The tap pulls the newest formula on a schedule.** It needs no credential, but a release could take up to 3 hours to reach the tap. Felix does not want a pull. Not chosen.
+- This public repo makes the toolchain daily in GitHub Actions and publishes it as the Homebrew formula `sunfmin/tap/flux-toolchain`. Actions cost nothing on a public repo.
+- Every version takes the newest inputs (`scripts/inputs.sh`): Flux's newest nightly release, and huacnlee/cargo's latest release (ADR 0002). Nothing is pinned. When the inputs equal the last version's, nothing is published; otherwise one version, named by the UTC date `YYYY.MM.DD`.
+- Nothing is built here but the driver shim (ADR 0002): Flux's archive is repackaged, checked against its manifest's sha256. Before each version is published, `cargo flux` must pass a tiny crate and reject a broken one (`scripts/smoke.sh`).
+- `fixpoint` and `z3` have one source: the ones in Flux's archive. Flux looks in its sysroot's `bin` before the `PATH`. On nightly-2026-11-28 its fixpoint is the same nightly commit (7707fa2) the old input read; its z3 is 4.15.3, the version Flux's CI tests with, where z3's latest release is 5.3.3.
+- After publishing, CI pushes the formula into the tap's `Formula/` with the deploy key `TAP_DEPLOY_KEY`, which can write only sunfmin/homebrew-tap (Felix: 「CI 跑完直接推到我的 tap 里。不要去拉」).
 
 ## Consequences
 
-- Each project's side of this decision is in its own ADR. afkconvoy: [docs/adr/0067](https://github.com/sunfmin/afkconvoy/blob/main/docs/adr/0067-flux-comes-from-the-tap-newest-daily.md). Its `verify.sh` installs from the tap and pins nothing.
-- A project's `flux-rs` dependency by rev can drift from the tap's daily Flux. When that breaks a gate, move the rev to the commit the formula's caveats name.
-- Flux's driver links the Rust nightly it was built with. The `cargo-flux` and `flux` wrappers install that nightly through rustup on first run, so every machine needs rustup.
-- Only Apple silicon macOS builds are published.
+- Before, from source: `scripts/build.sh` took 228 s in the run that published 2026.11.24 (261 s on 11-22). After, repackaging: 10 s locally, smoke 7 s.
+- z3 is the one Flux's CI tests with, not the newest. A Flux nightly that is missing or broken holds the toolchain at the last version.
+- A project's `flux-rs` rev can drift from the tap's Flux; move it to the commit the formula's caveats name.
+- Flux's driver links its Rust nightly; the wrappers add it through rustup on first run. Only Apple silicon macOS is published.

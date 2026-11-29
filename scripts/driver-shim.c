@@ -1,4 +1,4 @@
-/* Installed as libexec/sysroot/flux-driver, in front of Flux's own driver,
+/* Installed as libexec/sysroot/bin/flux-driver, in front of Flux's own driver,
  * which sits beside it as flux-driver-real. It drops every -Zthreads=N
  * argument and runs the real driver with the rest: huacnlee/cargo passes
  * -Zthreads=8 on nightly, and Flux's driver panics under rustc's parallel

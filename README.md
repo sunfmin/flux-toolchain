@@ -11,8 +11,8 @@ through [huacnlee/cargo](https://huacnlee.github.io/cargo/) (ADR 0002).
 brew install sunfmin/tap/flux-toolchain
 ```
 
-- **Always the newest.** Each build takes Flux's `main`, liquid-fixpoint's
-  `nightly` release, z3's latest release and huacnlee/cargo's latest
+- **Always the newest.** Each build takes Flux's newest nightly release
+  (which carries its `fixpoint` and `z3`) and huacnlee/cargo's latest
   release. Nothing is pinned.
 - **One version a day, only on change.** `.github/workflows/daily.yml` runs
   every day at 02:23 UTC. When the inputs (`scripts/inputs.sh`) equal the last
@@ -33,5 +33,5 @@ Flux's driver links against the Rust nightly it was built with. The
 and sysroot in front. A crate checked with Flux depends on `flux-rs` at the
 commit the formula's caveats name.
 
-Flux itself publishes no binaries, so it is built here; `fixpoint`, `z3` and
-huacnlee/cargo are upstream's own release binaries, repackaged.
+Every part is upstream's own release, repackaged (ADR 0001); only the driver
+shim is compiled here (ADR 0002).
