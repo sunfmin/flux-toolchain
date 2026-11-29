@@ -5,6 +5,8 @@ sources = ["CLAUDE.md", "docs/adr/*.md"]
 name = "newest-inputs"
 says = "Every version takes the newest inputs (`scripts/inputs.sh`): Flux's newest nightly release, and huacnlee/cargo's latest release (ADR 0002). Nothing is pinned."
 source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:14"
+check = ["test"]
+why = "scripts/inputs-test.sh, run by gate.sh, feeds inputs.sh a fake gh whose releases list nightlies out of date order and fails unless the newest nightly and cargo's latest tag come out"
 
 [[promise]]
 name = "one-version-a-day"
