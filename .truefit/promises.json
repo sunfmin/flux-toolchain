@@ -14,11 +14,22 @@
     "sentence": "When they change, one version is published, named by the UTC date `YYYY.MM.DD`, at most one a day.",
     "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:14"
   },
+  "35d9d890783d": {
+    "mark": "not",
+    "sentence": "Felix, 2026-11-12 ([sunfmin/control#771](https://github.com/sunfmin/control/issues/771)): 「每次 liquid fix point 都要自己编译是不对的」, 「这个不要盯了，每次都用最新的。",
+    "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:7",
+    "why": "context, not a decision: the owner's request quoted"
+  },
   "538506b57722": {
     "mark": "not",
     "sentence": "It builds each project into `~/.cargo/targets/<name>-<hash>`, builds registry and git dependencies once in `~/.cargo/targets/shared-deps` for every project and worktree, and cleans up after itself.",
     "source": "docs/adr/0002-cargo-flux-runs-huacnlee-cargo.md:7",
     "why": "context, not a decision: the owner's request quoted, and how huacnlee/cargo itself builds"
+  },
+  "6a85b815a7e3": {
+    "mark": "promise",
+    "sentence": "Only Apple silicon macOS is published.",
+    "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:24"
   },
   "9080b3a34c2b": {
     "mark": "promise",
@@ -30,6 +41,16 @@
     "sentence": "Felix, 2026-11-12 (quoted in [sunfmin/control#771](https://github.com/sunfmin/control/issues/771)): 「每次 liquid fix point 都要自己编译是不对的」, 「这个不要盯了，每次都用最新的。",
     "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:9",
     "why": "context, not a decision: the owner's request quoted, and how huacnlee/cargo itself builds"
+  },
+  "a594e20ac907": {
+    "mark": "promise",
+    "sentence": "Every version takes the newest inputs (`scripts/inputs.sh`): Flux's newest nightly release, and huacnlee/cargo's latest release (ADR 0002). Nothing is pinned.",
+    "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:14"
+  },
+  "aaee6403d01c": {
+    "mark": "promise",
+    "sentence": "After publishing, CI pushes the formula into the tap's `Formula/` with the deploy key `TAP_DEPLOY_KEY`, which can write only sunfmin/homebrew-tap (Felix: 「CI 跑完直接推到我的 tap 里。",
+    "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:17"
   },
   "b77d480900c1": {
     "mark": "promise",
