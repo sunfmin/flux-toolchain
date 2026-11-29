@@ -2,3 +2,12 @@
 [gate]
 fast = "./gate.sh"
 fast_limit = 120
+regenerated = [".docfit/baseline.json"]
+
+[gate.left_out]
+slimfit = "no suite slimfit can measure: the code is POSIX shell and one C file, for which it has no preset, and smoke/ is a Flux fixture crate with no tests whose Cargo.toml is a template scripts/smoke.sh fills in"
+
+[idle]
+tasks = "truefit --version && docfit --version && truefit next --all && docfit next --all"
+every = 86400
+limit = 600
