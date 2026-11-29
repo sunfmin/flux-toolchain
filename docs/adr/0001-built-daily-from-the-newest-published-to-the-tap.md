@@ -18,7 +18,7 @@ Until 2026-11-25 Flux published no binaries, so this repo built it from `main`. 
 
 ## Consequences
 
-- Before, from source: `scripts/build.sh` took 228 s in the run that published 2026.11.24 (261 s on 11-22). After, repackaging: 10 s locally, smoke 7 s.
+- Before, from source: `scripts/build.sh` took 228 s in the run that published 2026.11.24 (261 s on 11-22). After, repackaging: 10 s in the run that published 2026.11.29 (run 46236462240; smoke 34 s there), 10 s locally.
 - z3 is the one Flux's CI tests with, not the newest. A Flux nightly that is missing or broken holds the toolchain at the last version.
 - A project's `flux-rs` rev can drift from the tap's Flux; move it to the commit the formula's caveats name.
 - Flux's driver links its Rust nightly; the wrappers add it through rustup on first run. Only Apple silicon macOS is published.
