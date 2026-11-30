@@ -1,6 +1,7 @@
 #!/bin/sh
 # What may land: every script parses and passes shellcheck, the driver shim
-# compiles, inputs.sh takes the newest inputs, truefit's stand-ins keep their
+# compiles, inputs.sh takes the newest inputs, decide.sh publishes at most
+# one version a day and only on change, truefit's stand-ins keep their
 # contract and docfit's documents keep their homes. The full build
 # (scripts/build.sh) downloads Flux's release and runs in
 # .github/workflows/daily.yml, not here.
@@ -14,6 +15,7 @@ for f in scripts/*.sh; do sh -n "$f"; done
 shellcheck scripts/*.sh
 cc -O2 -Wall -Werror -fsyntax-only scripts/driver-shim.c
 scripts/inputs-test.sh >/dev/null
+scripts/decide-test.sh >/dev/null
 truefit contract >/dev/null
 docfit check >/dev/null
 echo "gate: green"

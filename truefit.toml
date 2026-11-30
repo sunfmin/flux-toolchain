@@ -12,6 +12,8 @@ why = "scripts/inputs-test.sh, run by gate.sh, feeds inputs.sh a fake gh whose r
 name = "one-version-a-day"
 says = "When they change, one version is published, named by the UTC date `YYYY.MM.DD`, at most one a day."
 source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:14"
+check = ["test"]
+why = "scripts/decide-test.sh, run by gate.sh, runs decide.sh (daily.yml's decide step) with a fake date and a fake gh, and fails unless it builds only when the inputs differ from the latest release's, names the version by the UTC date YYYY.MM.DD, and builds none on a day that has one; a run forced by hand is the one exception, as YYYY.MM.DD.N"
 
 [[promise]]
 name = "tap-key-writes-only-the-tap"
