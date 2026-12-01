@@ -26,6 +26,8 @@ kept_forever = true
 name = "only-apple-silicon-macos-published"
 says = "Only Apple silicon macOS is published."
 source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:24"
+check = ["test"]
+why = "scripts/platform-test.sh, run by gate.sh, fails unless the formula formula.sh prints depends only on arm64 and macOS, build.sh refuses a fake Linux or Intel host, and daily.yml builds on macos-15 and releases no tarball but the macos-arm64 one"
 
 [[promise]]
 name = "wrappers-add-the-nightly"
