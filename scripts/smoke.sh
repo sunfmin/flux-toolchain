@@ -1,9 +1,11 @@
 #!/bin/sh
 # Checks a built tarball the way a user would use it: unpacks it, fills in
 # the wrappers' libexec as the formula does, and runs `cargo flux` on a tiny
-# crate twice: once correct, which must pass, and once wrong, which Flux
-# must refuse. Both runs must go through the shipped huacnlee/cargo, which
-# builds into ~/.cargo/targets/<package>-<hash>.
+# crate: first in two copies of it at once, sharing
+# ~/.cargo/targets/shared-deps, which must both finish (ADR 0002: they
+# serialise on the build-dir lock, never deadlock); then correct, which must
+# pass, and wrong, which Flux must refuse. Every run must go through the
+# shipped huacnlee/cargo, which builds into ~/.cargo/targets/<package>-<hash>.
 #   scripts/smoke.sh <tarball> <inputs.json>
 set -eu
 tarball=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
@@ -27,6 +29,23 @@ cargo flux --version
     exit 1
 }
 rm -rf "$HOME"/.cargo/targets/smoke-*
+cp -R "$work/crate" "$work/crate2"
+cargo flux & one=$!
+(cd "$work/crate2" && cargo flux) & two=$!
+limit=1800 waited=0
+while kill -0 "$one" 2>/dev/null || kill -0 "$two" 2>/dev/null; do
+    if [ "$waited" -ge "$limit" ]; then
+        kill "$one" "$two" 2>/dev/null || true
+        echo "smoke: two cargo flux runs at once did not finish in $limit s: deadlocked on their locks (ADR 0002)" >&2
+        exit 1
+    fi
+    sleep 5
+    waited=$((waited + 5))
+done
+if ! wait "$one" || ! wait "$two"; then
+    echo "smoke: one of two cargo flux runs at once failed" >&2
+    exit 1
+fi
 cargo flux
 ls -d "$HOME"/.cargo/targets/smoke-* >/dev/null 2>&1 || {
     echo "smoke: cargo flux did not run through huacnlee/cargo: no ~/.cargo/targets/smoke-*" >&2

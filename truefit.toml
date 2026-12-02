@@ -40,6 +40,9 @@ why = "scripts/smoke.sh runs `cargo flux` through the wrappers on daily.yml's fr
 name = "concurrent-cargo-flux-finishes"
 says = "Without it they serialise on the build-dir lock and finish."
 source = "docs/adr/0002-cargo-flux-runs-huacnlee-cargo.md:15"
+concurrent = true
+check = ["test"]
+why = "the locks are huacnlee/cargo's, not this repo's code: the repo only picks the build-dir lock by the opt-out the wrappers set, so a sim and model of it would model cargo's lock protocol from its docs and stay green when cargo changes. scripts/smoke.sh instead runs two `cargo flux` at once through the shipped cargo on daily.yml's fresh runner, sharing an empty shared-deps, and fails unless both finish within 1800 s"
 
 [[promise]]
 name = "only-cargo-flux-runs-huacnlee-cargo"
