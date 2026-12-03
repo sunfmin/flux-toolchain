@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Felix, 2026-11-12 (quoted in [sunfmin/control#771](https://github.com/sunfmin/control/issues/771)): 「每次 liquid fix point 都要自己编译是不对的」, 「这个不要盯了，每次都用最新的。",
+  "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:9",
+  "why": "context, not a decision: the owner's request quoted, and how huacnlee/cargo itself builds"
+}

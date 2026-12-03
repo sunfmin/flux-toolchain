@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "When they change, one version is published, named by the UTC date `YYYY.MM.DD`, at most one a day.",
+  "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:14"
+}

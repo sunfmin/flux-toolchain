@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Only `cargo flux` runs it.",
+  "source": "docs/adr/0002-cargo-flux-runs-huacnlee-cargo.md:18"
+}

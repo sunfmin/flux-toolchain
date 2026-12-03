@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The `cargo-flux` and `flux` wrappers install that nightly through rustup on first run, so every machine needs rustup.",
+  "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:28"
+}

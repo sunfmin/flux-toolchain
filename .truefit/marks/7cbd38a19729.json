@@ -1,0 +1,6 @@
+{
+  "kind": "model-owed",
+  "mark": "not",
+  "summary": "1 promises of what runs at once or out of order are held by cheaper checks, and the repo has no model: concurrent-cargo-flux-finishes",
+  "why": "this repo's steps run in one thread: scripts/wrapper.sh exports __CARGO_TEMPORARY_FINE_GRAIN_LOCKING_OPT_OUT=1 and execs cargo, and no step of its own is concurrent, retried or reordered; the locks and the order they are taken in are huacnlee/cargo's, so a model could map no action to this repo's code. scripts/smoke.sh keeps the promise on the shipped binary by running two cargo flux at once"
+}
