@@ -1,18 +1,19 @@
 [promises]
 sources = ["CLAUDE.md", "docs/adr/*.md"]
+tests = "ls scripts/*-test.sh scripts/smoke.sh"
 
 [[promise]]
 name = "newest-inputs"
 says = "Every version takes the newest inputs (`scripts/inputs.sh`): Flux's newest nightly release, and huacnlee/cargo's latest release (ADR 0002). Nothing is pinned."
 source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:14"
-check = ["test"]
+check = ["test inputs-test.sh"]
 why = "scripts/inputs-test.sh, run by gate.sh, feeds inputs.sh a fake gh whose releases list nightlies out of date order and fails unless the newest nightly and cargo's latest tag come out"
 
 [[promise]]
 name = "one-version-a-day"
 says = "When they change, one version is published, named by the UTC date `YYYY.MM.DD`, at most one a day."
 source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:14"
-check = ["test"]
+check = ["test decide-test.sh"]
 why = "scripts/decide-test.sh, run by gate.sh, runs decide.sh (daily.yml's decide step) with a fake date and a fake gh, and fails unless it builds only when the inputs differ from the latest release's, names the version by the UTC date YYYY.MM.DD, and builds none on a day that has one; a run forced by hand is the one exception, as YYYY.MM.DD.N"
 
 [[promise]]
@@ -26,14 +27,14 @@ kept_forever = true
 name = "only-apple-silicon-macos-published"
 says = "Only Apple silicon macOS is published."
 source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:24"
-check = ["test"]
+check = ["test platform-test.sh"]
 why = "scripts/platform-test.sh, run by gate.sh, fails unless the formula formula.sh prints depends only on arm64 and macOS, build.sh refuses a fake Linux or Intel host, and daily.yml builds on macos-15 and releases no tarball but the macos-arm64 one"
 
 [[promise]]
 name = "wrappers-add-the-nightly"
 says = "The `cargo-flux` and `flux` wrappers install that nightly through rustup on first run, so every machine needs rustup."
 source = "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:28"
-check = ["test"]
+check = ["test smoke.sh"]
 why = "scripts/smoke.sh runs `cargo flux` through the wrappers on daily.yml's fresh macOS runner, which lacks Flux's nightly"
 
 [[promise]]
@@ -41,7 +42,7 @@ name = "concurrent-cargo-flux-finishes"
 says = "Without it they serialise on the build-dir lock and finish."
 source = "docs/adr/0002-cargo-flux-runs-huacnlee-cargo.md:15"
 concurrent = true
-check = ["test"]
+check = ["test smoke.sh"]
 why = "the locks are huacnlee/cargo's, not this repo's code: the repo only picks the build-dir lock by the opt-out the wrappers set, so a sim and model of it would model cargo's lock protocol from its docs and stay green when cargo changes. scripts/smoke.sh instead runs two `cargo flux` at once through the shipped cargo on daily.yml's fresh runner, sharing an empty shared-deps, and fails unless both finish within 1800 s"
 
 [[promise]]
