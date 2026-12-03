@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "After publishing, CI pushes the formula into the tap's `Formula/` with the deploy key `TAP_DEPLOY_KEY`, which can write only sunfmin/homebrew-tap (Felix: 「CI 跑完直接推到我的 tap 里。",
+  "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:17"
+}

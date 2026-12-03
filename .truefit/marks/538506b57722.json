@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "It builds each project into `~/.cargo/targets/<name>-<hash>`, builds registry and git dependencies once in `~/.cargo/targets/shared-deps` for every project and worktree, and cleans up after itself.",
+  "source": "docs/adr/0002-cargo-flux-runs-huacnlee-cargo.md:7",
+  "why": "context, not a decision: the owner's request quoted, and how huacnlee/cargo itself builds"
+}

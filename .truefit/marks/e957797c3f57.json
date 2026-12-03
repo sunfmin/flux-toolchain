@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Only Apple silicon macOS builds are published.",
+  "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:29",
+  "why": "the scope of what is built (daily.yml's runner), not a behaviour a user relies on"
+}

@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "Every build takes the newest inputs: Flux's `main`, liquid-fixpoint's `nightly` release and z3's latest release.",
+  "source": "docs/adr/0001-built-daily-from-the-newest-published-to-the-tap.md:14"
+}

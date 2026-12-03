@@ -1,0 +1,5 @@
+{
+  "mark": "promise",
+  "sentence": "The wrappers set `__CARGO_TEMPORARY_FINE_GRAIN_LOCKING_OPT_OUT=1`. huacnlee/cargo turns on `-Zfine-grain-locking` by default: each build holds shared locks on every unit until it exits and waits blocking for an exclusive lock on each unit it must rebuild, so concurrent `cargo flux` runs sharing `shared-deps` deadlock at 0% CPU in `flock` ([sunfmin/control#1249](https://github.com/sunfmin/control/issues/1249)). Without it they serialise on the build-dir lock and finish.",
+  "source": "docs/adr/0002-cargo-flux-runs-huacnlee-cargo.md:15"
+}
