@@ -2,7 +2,7 @@
 # What may land: every script parses and passes shellcheck, the driver shim
 # compiles, inputs.sh takes the newest inputs, decide.sh publishes at most
 # one version a day and only on change, only Apple silicon macOS is
-# published, truefit's stand-ins keep their contract and docfit's documents
+# published and only cargo flux runs huacnlee/cargo, truefit's stand-ins keep their contract and docfit's documents
 # keep their homes. The full build
 # (scripts/build.sh) downloads Flux's release and runs in
 # .github/workflows/daily.yml, not here.
@@ -18,6 +18,7 @@ cc -O2 -Wall -Werror -fsyntax-only scripts/driver-shim.c
 scripts/inputs-test.sh >/dev/null
 scripts/decide-test.sh >/dev/null
 scripts/platform-test.sh >/dev/null
+scripts/only-cargo-flux-test.sh >/dev/null
 truefit contract >/dev/null
 docfit check >/dev/null
 echo "gate: green"
