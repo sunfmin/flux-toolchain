@@ -19,6 +19,7 @@ scripts/inputs-test.sh >/dev/null
 scripts/decide-test.sh >/dev/null
 scripts/platform-test.sh >/dev/null
 scripts/only-cargo-flux-test.sh >/dev/null
+scripts/install-once-test.sh >/dev/null
 truefit contract >/dev/null
 docfit check >/dev/null
 echo "gate: green"
