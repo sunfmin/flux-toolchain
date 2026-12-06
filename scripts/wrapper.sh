@@ -25,8 +25,10 @@ case "${1:-} ${2:-}" in
         echo "flux-toolchain: Flux runs on the Rust $toolchain toolchain, and rustup, which supplies it, is not on the PATH: install it from https://rustup.rs" >&2
         exit 1
     fi
+    # rustup 1.29 installs a missing toolchain it is only asked about, which
+    # would race the locked install below; RUSTUP_AUTO_INSTALL=0 stops it.
     has_toolchain() {
-        rustup component list --installed --toolchain "$toolchain" 2>/dev/null | grep -q '^rustc-dev'
+        RUSTUP_AUTO_INSTALL=0 rustup component list --installed --toolchain "$toolchain" 2>/dev/null | grep -q '^rustc-dev'
     }
     if ! has_toolchain; then
         # rustup cannot install one toolchain twice at once, so two first
