@@ -25,10 +25,40 @@ case "${1:-} ${2:-}" in
         echo "flux-toolchain: Flux runs on the Rust $toolchain toolchain, and rustup, which supplies it, is not on the PATH: install it from https://rustup.rs" >&2
         exit 1
     fi
-    if ! rustup component list --installed --toolchain "$toolchain" 2>/dev/null | grep -q '^rustc-dev'; then
-        echo "flux-toolchain: adding the Rust $toolchain toolchain Flux was built with" >&2
-        rustup toolchain install "$toolchain" --profile minimal \
-            --component rust-src,rustc-dev,llvm-tools >&2 || exit 1
+    has_toolchain() {
+        rustup component list --installed --toolchain "$toolchain" 2>/dev/null | grep -q '^rustc-dev'
+    }
+    if ! has_toolchain; then
+        # rustup cannot install one toolchain twice at once, so two first
+        # runs on a new machine take turns: the lock is a directory holding
+        # its owner's pid, and the second run finds the toolchain there.
+        rustup_home="${RUSTUP_HOME:-$HOME/.rustup}"
+        lock="$rustup_home/flux-toolchain-install.lock"
+        mkdir -p "$rustup_home"
+        waited=0
+        until mkdir "$lock" 2>/dev/null; do
+            owner=$(cat "$lock/pid" 2>/dev/null || true)
+            if [ -n "$owner" ] && ! kill -0 "$owner" 2>/dev/null; then
+                rm -rf "$lock"
+                continue
+            fi
+            if [ "$waited" -ge 1800 ]; then
+                echo "flux-toolchain: another run has been installing the Rust $toolchain toolchain for 1800 s; if none is, remove $lock" >&2
+                exit 1
+            fi
+            sleep 1
+            waited=$((waited + 1))
+        done
+        echo $$ > "$lock/pid"
+        trap 'rm -rf "$lock"' EXIT
+        trap 'exit 1' HUP INT TERM
+        if ! has_toolchain; then
+            echo "flux-toolchain: adding the Rust $toolchain toolchain Flux was built with" >&2
+            rustup toolchain install "$toolchain" --profile minimal \
+                --component rust-src,rustc-dev,llvm-tools >&2 || exit 1
+        fi
+        rm -rf "$lock"
+        trap - EXIT HUP INT TERM
     fi
     ;;
 esac
