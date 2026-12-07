@@ -50,5 +50,5 @@ why_forever = true
 name = "only-cargo-flux-runs-huacnlee-cargo"
 says = "Only `cargo flux` runs it."
 source = "docs/adr/0002-cargo-flux-runs-huacnlee-cargo.md:18"
-check = ["test"]
+check = ["test only-cargo-flux-test.sh"]
 why = "scripts/only-cargo-flux-test.sh, run by gate.sh, fails unless the formula formula.sh prints puts only the cargo-flux and flux wrappers in bin and keeps huacnlee/cargo in libexec, which Homebrew does not link, and a wrapper run with a fake libexec hands its child the shipped cargo and leaves nothing in HOME"
