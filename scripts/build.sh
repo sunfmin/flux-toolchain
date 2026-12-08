@@ -3,6 +3,7 @@
 #   scripts/build.sh <inputs.json> <version> <out dir>
 # Writes <out dir>/flux-toolchain-<version>-macos-arm64.tar.gz, which holds
 #   bin/cargo-flux, bin/flux        the wrappers (scripts/wrapper.sh)
+#   bin/flux-toolchain              the help (scripts/flux-toolchain.sh)
 #   libexec/sysroot/                Flux's nightly release, its sysroot:
 #                                   bin/cargo-flux, bin/flux, bin/fixpoint,
 #                                   bin/z3, bin/flux-driver-real (Flux's
@@ -78,6 +79,8 @@ for b in cargo-flux flux; do
     sed "s|@@TOOLCHAIN@@|$rust|" "$here/wrapper.sh" >"$stage/bin/$b"
     chmod +x "$stage/bin/$b"
 done
+cp "$here/flux-toolchain.sh" "$stage/bin/flux-toolchain"
+chmod +x "$stage/bin/flux-toolchain"
 cp "$inputs" "$stage/inputs.json"
 tarball="$out/flux-toolchain-$version-macos-arm64.tar.gz"
 tar -czf "$tarball" -C "$work" flux-toolchain

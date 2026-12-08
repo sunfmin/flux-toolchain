@@ -32,7 +32,8 @@ Flux's driver links against the Rust nightly it was built with. The
 `cargo-flux` and `flux` wrappers add that toolchain through
 [rustup](https://rustup.rs) on first run, and put the shipped `fixpoint`, `z3`
 and sysroot in front. A crate checked with Flux depends on `flux-rs` at the
-commit the formula's caveats name.
+commit `flux-toolchain --help` names; that help also says where the installed
+version records what it was built from, and how to follow new versions.
 
 Every part is upstream's own release, repackaged (ADR 0001); only the driver
 shim is compiled here (ADR 0002).
