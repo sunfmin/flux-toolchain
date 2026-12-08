@@ -1,9 +1,9 @@
 #!/bin/sh
 # Keeps the promise only-cargo-flux-runs-huacnlee-cargo (truefit.toml): the
 # formula scripts/formula.sh prints puts only the wrappers cargo-flux and
-# flux on the PATH, and huacnlee/cargo stays in libexec, which Homebrew does
-# not link; a wrapper, run with a fake libexec, hands its child the shipped
-# `cargo` and leaves nothing behind in HOME that would change `cargo` for
+# flux and the help command flux-toolchain on the PATH, and huacnlee/cargo
+# stays in libexec, which Homebrew does not link; a wrapper, run with a fake
+# libexec, hands its child the shipped `cargo` and leaves nothing behind in HOME that would change `cargo` for
 # anything else.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
@@ -11,14 +11,14 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/only-cargo-flux-test.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 fail() { echo "only-cargo-flux-test: $*" >&2; exit 1; }
 
-# The formula links into bin only the wrappers.
+# The formula links into bin only the wrappers and the help.
 printf 'tarball' > "$work/flux-toolchain-2026.11.30-macos-arm64.tar.gz"
 printf '%s' '{"rust":"nightly-2026-11-20","flux":"c29c29c29c29"}' > "$work/inputs.json"
 "$here/formula.sh" 2026.11.30 "$work/flux-toolchain-2026.11.30-macos-arm64.tar.gz" \
     "$work/inputs.json" > "$work/formula.rb"
 writes=$(grep -E '^ *(bin|sbin|prefix)\.|install_symlink|write_exec_script|write_env_script' "$work/formula.rb" | sed 's/^ *//')
-[ "$writes" = 'bin.install "bin/cargo-flux", "bin/flux"' ] \
-    || fail "the formula puts on the PATH other than the wrappers: $writes"
+[ "$writes" = 'bin.install "bin/cargo-flux", "bin/flux", "bin/flux-toolchain"' ] \
+    || fail "the formula puts on the PATH other than the wrappers and the help: $writes"
 grep -q '^ *libexec\.install Dir\["libexec/\*"\]$' "$work/formula.rb" \
     || fail "the formula does not keep huacnlee/cargo in libexec"
 

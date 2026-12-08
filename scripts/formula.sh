@@ -26,8 +26,9 @@ class FluxToolchain < Formula
     %w[cargo-flux flux].each do |b|
       inreplace "bin/#{b}", "@@LIBEXEC@@", libexec.to_s
     end
+    inreplace "bin/flux-toolchain", "@@INPUTS@@", (opt_pkgshare/"inputs.json").to_s
     libexec.install Dir["libexec/*"]
-    bin.install "bin/cargo-flux", "bin/flux"
+    bin.install "bin/cargo-flux", "bin/flux", "bin/flux-toolchain"
     pkgshare.install "inputs.json"
   end
 
@@ -37,11 +38,13 @@ class FluxToolchain < Formula
       that toolchain through rustup (https://rustup.rs), which must be on the PATH.
       Depend on the flux-rs crate at the same commit:
         flux-rs = { git = "https://github.com/flux-rs/flux.git", rev = "$flux" }
+      More, and where that commit is recorded: flux-toolchain --help
     EOS
   end
 
   test do
     assert_match "$(echo "$flux" | cut -c1-7)", shell_output("#{bin}/cargo-flux flux --version")
+    assert_match "$flux", shell_output("#{bin}/flux-toolchain --help")
   end
 end
 RUBY

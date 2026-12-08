@@ -1,9 +1,7 @@
 #!/bin/sh
 # Prints, as JSON, the inputs a build would take today: the newest of each.
-#   nightly   the tag of Flux's newest nightly release, nightly-YYYY-MM-DD
-#   flux      the Flux commit that release was built from (its manifest.json)
-#   rust      the Rust nightly it was built with (its manifest.json)
-#   cargo     huacnlee/cargo's latest release tag
+# nightly, flux, rust and cargo, each described in the help users read,
+# scripts/flux-toolchain.sh.
 # fixpoint and z3 come inside Flux's release, so they are not inputs of
 # their own (docs/adr/0001).
 # Needs gh, logged in or given GH_TOKEN, and jq.
