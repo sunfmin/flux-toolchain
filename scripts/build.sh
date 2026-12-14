@@ -31,6 +31,7 @@ flux=$(read_input flux)
 rust=$(read_input rust)
 cargo=$(read_input cargo)
 work=$(mktemp -d "${TMPDIR:-/tmp}/flux-toolchain.XXXXXX")
+trap 'rm -rf "$work"' EXIT
 stage="$work/flux-toolchain"
 mkdir -p "$stage/bin" "$stage/libexec/bin"
 
@@ -85,4 +86,3 @@ cp "$inputs" "$stage/inputs.json"
 tarball="$out/flux-toolchain-$version-macos-arm64.tar.gz"
 tar -czf "$tarball" -C "$work" flux-toolchain
 echo "build: wrote $tarball" >&2
-rm -rf "$work"
