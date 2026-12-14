@@ -12,6 +12,7 @@ tarball=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 flux=$(jq -er .flux "$2")
 here=$(cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d "${TMPDIR:-/tmp}/flux-smoke.XXXXXX")
+trap 'rm -rf "$work"' EXIT
 tar -xzf "$tarball" -C "$work"
 root="$work/flux-toolchain"
 for b in cargo-flux flux; do
@@ -57,4 +58,3 @@ if cargo flux; then
     exit 1
 fi
 echo "smoke: Flux passed the correct function and refused the wrong one" >&2
-rm -rf "$work"
